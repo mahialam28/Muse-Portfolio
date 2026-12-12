@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Mahi — Laravel Developer</title>
+<meta name="description" content="Mahi is a Laravel developer building web and mobile apps for clients, with QA and deployment on VPS and cPanel." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0a17;
+    --bg-2:#130e22;
+    --panel:#171126;
+    --panel-2:#1d1533;
+    --line:#2c2149;
+    --line-soft:#241a3f;
+    --text:#f3efff;
+    --muted:#b9aed6;
+    --faint:#8d80b3;
+    --purple:#8b5cf6;
+    --purple-bright:#a78bfa;
+    --purple-deep:#6d28d9;
+    --lilac:#d8ccff;
+    --green:#4ade80;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(124,58,237,.22), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(109,40,217,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--purple);color:#fff}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:2.25rem}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(13,10,23,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:40px}
+  .brand-mark{
+    width:40px;height:40px;border-radius:12px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--purple),var(--purple-deep));
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;color:#fff;
+  }
+  .brand-text{line-height:1.15}
+  .brand-text strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;letter-spacing:.01em}
+  .brand-text span{font-size:12.5px;color:var(--faint);font-weight:600}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);font-weight:700;font-size:14.5px;
+    padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--text);background:var(--panel)}
+  .nav-cta{
+    background:var(--purple);color:#fff !important;
+  }
+  .nav-cta:hover{background:var(--purple-deep) !important}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line);background:var(--panel);
+    color:var(--lilac);font-weight:700;font-size:13.5px;
+    padding:8px 14px;border-radius:999px;
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:clamp(42px,6.2vw,72px);
+    line-height:1.02;letter-spacing:-.02em;
+    margin:22px 0 20px;font-weight:800;
+  }
+  h1 .accent{color:var(--purple-bright)}
+  .lede{font-size:clamp(17px,2vw,19.5px);color:var(--muted);max-width:34em;margin:0 0 32px}
+  .lede strong{color:var(--text)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    text-decoration:none;font-weight:800;font-size:15.5px;
+    padding:14px 24px;border-radius:14px;min-height:52px;
+    border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover{background:var(--purple-deep)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--purple);background:var(--panel)}
+  .hero-note{margin-top:26px;color:var(--faint);font-size:14.5px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .hero-note span{display:inline-flex;align-items:center;gap:7px}
+  .hero-note svg{flex:none}
+
+  /* Code card */
+  .code-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.7);
+  }
+  .code-head{
+    display:flex;align-items:center;gap:8px;
+    padding:13px 18px;border-bottom:1px solid var(--line-soft);
+    background:var(--bg-2);
+  }
+  .code-head .dots{display:flex;gap:7px}
+  .code-head .dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .code-head .dots i:nth-child(1){background:#f87171}
+  .code-head .dots i:nth-child(2){background:#fbbf24}
+  .code-head .dots i:nth-child(3){background:#4ade80}
+  .code-file{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);margin-left:6px}
+  .copy-btn{
+    margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);
+    font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;min-height:36px;
+  }
+  .copy-btn:hover{color:var(--text);border-color:var(--purple)}
+  .code-body{
+    margin:0;padding:22px 22px 24px;white-space:pre-wrap;overflow-wrap:anywhere;
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.85;color:var(--lilac);
+  }
+  .code-body .k{color:var(--purple-bright)}
+  .code-body .s{color:#86efac}
+  .code-body .p{color:var(--faint)}
+  .code-body .v{color:#fde68a}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0}
+  .section-head{max-width:640px;margin-bottom:40px}
+  .section-head h2{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.015em;
+    margin:0 0 14px;font-weight:800;
+  }
+  .section-head p{color:var(--muted);font-size:17px;margin:0}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .service{
+    background:var(--panel);border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:30px;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .service:hover{border-color:var(--purple);background:var(--panel-2)}
+  .service-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .service-icon{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);color:var(--purple-bright);
+  }
+  .service-num{font-family:"JetBrains Mono",monospace;color:var(--faint);font-size:13px;font-weight:700}
+  .service h3{font-family:"Bricolage Grotesque",sans-serif;font-size:23px;margin:0 0 10px;letter-spacing:-.01em}
+  .service p{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .tags li{
+    font-size:12.5px;font-weight:700;color:var(--lilac);
+    border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--bg-2);
+  }
+
+  /* Fit picker */
+  .fit{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+  .fit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+  .fit-options{display:grid;gap:12px}
+  .fit-btn{
+    text-align:left;background:var(--panel);border:1px solid var(--line-soft);
+    color:var(--text);border-radius:16px;padding:18px 20px;min-height:64px;
+    display:flex;align-items:center;gap:14px;width:100%;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .fit-btn:hover{border-color:var(--purple)}
+  .fit-btn[aria-pressed="true"]{border-color:var(--purple);background:var(--panel-2)}
+  .fit-btn .fit-radio{
+    width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;
+    display:grid;place-items:center;
+  }
+  .fit-btn[aria-pressed="true"] .fit-radio{border-color:var(--purple-bright)}
+  .fit-btn[aria-pressed="true"] .fit-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--purple-bright)}
+  .fit-btn strong{display:block;font-size:16.5px;line-height:1.3}
+  .fit-btn span{color:var(--faint);font-size:13.5px;font-weight:600}
+  .fit-panel{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:32px;
+  }
+  .fit-panel .fit-kicker{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;
+    color:var(--purple-bright);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;
+  }
+  .fit-panel h3{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;margin:0 0 12px;line-height:1.15}
+  .fit-panel>p{color:var(--muted);margin:0 0 22px;font-size:16px}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;color:var(--lilac);font-weight:600;font-size:15.5px}
+  .checklist svg{flex:none;margin-top:3px}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+  .step{border-top:2px solid var(--line);padding-top:22px;position:relative}
+  .step::before{
+    content:"";position:absolute;top:-2px;left:0;width:44px;height:2px;background:var(--purple-bright);
+  }
+  .step .step-num{font-family:"JetBrains Mono",monospace;color:var(--purple-bright);font-weight:700;font-size:13px}
+  .step h3{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin:10px 0 8px}
+  .step p{color:var(--muted);font-size:15px;margin:0}
+
+  /* Stack */
+  .stack-band{
+    background:linear-gradient(135deg,var(--purple-deep),#4c1d95);
+    border-radius:28px;padding:48px;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .stack-band h2{
+    font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(28px,3.6vw,38px);
+    line-height:1.12;margin:0 0 14px;letter-spacing:-.015em;color:#fff;
+  }
+  .stack-band p{color:#e9e2ff;margin:0;font-size:16.5px;max-width:30em}
+  .stack-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stack-list li{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;padding:16px 18px;color:#fff;font-weight:800;font-size:16px;
+    display:flex;align-items:center;gap:11px;
+  }
+  .stack-list svg{flex:none;opacity:.9}
+
+  /* About / closing */
+  .closing{text-align:center;padding:88px 0 72px}
+  .closing h2{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.02em;
+    margin:0 auto 18px;max-width:16em;font-weight:800;
+  }
+  .closing h2 .accent{color:var(--purple-bright)}
+  .closing p{color:var(--muted);font-size:17.5px;max-width:36em;margin:0 auto}
+  footer{border-top:1px solid var(--line-soft);padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .footer-row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:var(--faint);font-size:14px;font-weight:600}
+  .footer-row .mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+
+  :focus-visible{outline:2px solid var(--purple-bright);outline-offset:3px;border-radius:6px}
+
+  @media (max-width:900px){
+    .hero{padding:48px 0 44px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .fit-grid{grid-template-columns:1fr;gap:28px}
+    .steps{grid-template-columns:1fr 1fr}
+    .stack-band{grid-template-columns:1fr;padding:36px 28px}
+  }
+  @media (max-width:620px){
+    .wrap{width:calc(100% - 36px)}
+    .nav-links a:not(.nav-cta){display:none}
+    .services{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .stack-list{grid-template-columns:1fr}
+    section{padding:48px 0}
+    .service{padding:24px}
+    .fit-panel{padding:24px}
+    .code-body{font-size:12.5px;padding:18px}
+    .btn{width:100%;justify-content:center}
+    .closing{padding:64px 0 56px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Mahi — back to top">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">
+        <strong>Mahi</strong>
+        <span>Laravel Developer</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#services">What I do</a>
+      <a href="#process">Process</a>
+      <a href="#stack">Stack</a>
+      <a class="nav-cta" href="#fit">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Building for clients — web &amp; mobile</span>
+        <h1>Hi, I&rsquo;m Mahi.<br>I build <span class="accent">Laravel</span> apps that ship.</h1>
+        <p class="lede">I&rsquo;m a <strong>Laravel developer</strong> doing client work end to end — building <strong>web apps</strong> and <strong>mobile apps</strong>, running <strong>QA</strong>, and handling <strong>deployment</strong> so the finished product actually goes live.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">See what I do
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#fit">What do you need?</a>
+        </div>
+        <div class="hero-note">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Web apps</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Mobile apps</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>QA</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>VPS &amp; cPanel deployment</span>
+        </div>
+      </div>
+
+      <div class="code-card" aria-label="A short profile of Mahi, written as code">
+        <div class="code-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-file">mahi.php</span>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        </div>
+        <pre class="code-body" id="codeBody"><span class="p">&lt;?php</span>
+
+<span class="v">$mahi</span> <span class="p">=</span> <span class="k">new</span> <span class="v">Developer</span><span class="p">([</span>
+    <span class="s">'name'</span>       <span class="p">=&gt;</span> <span class="s">'Mahi'</span><span class="p">,</span>
+    <span class="s">'role'</span>       <span class="p">=&gt;</span> <span class="s">'Laravel Developer'</span><span class="p">,</span>
+    <span class="s">'builds'</span>     <span class="p">=&gt;</span> <span class="p">[</span><span class="s">'web apps'</span><span class="p">,</span> <span class="s">'mobile apps'</span><span class="p">],</span>
+    <span class="s">'also_does'</span>  <span class="p">=&gt;</span> <span class="p">[</span><span class="s">'QA'</span><span class="p">,</span> <span class="s">'deployment'</span><span class="p">],</span>
+    <span class="s">'deploys_to'</span> <span class="p">=&gt;</span> <span class="p">[</span><span class="s">'VPS'</span><span class="p">,</span> <span class="s">'cPanel'</span><span class="p">],</span>
+    <span class="s">'clients'</span>    <span class="p">=&gt;</span> <span class="s">'yes — that&rsquo;s the job'</span><span class="p">,</span>
+<span class="p">]);</span>
+
+<span class="v">$mahi</span><span class="p">-&gt;</span><span class="k">build</span><span class="p">()-&gt;</span><span class="k">test</span><span class="p">()-&gt;</span><span class="k">deploy</span><span class="p">();</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One developer, a few hats</h2>
+        <p>Client projects rarely need just code. They need someone who can build it, test it, and put it live — so that&rsquo;s how I work.</p>
+      </div>
+      <div class="services">
+
+        <article class="service">
+          <div class="service-top">
+            <span class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 21h8"/></svg>
+            </span>
+            <span class="service-num">01</span>
+          </div>
+          <h3>Web apps with Laravel</h3>
+          <p>The core of my work: building web applications for clients on Laravel — from the first version of an idea through to the features a growing product needs.</p>
+          <ul class="tags"><li>Laravel</li><li>Client projects</li><li>Web applications</li></ul>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            </span>
+            <span class="service-num">02</span>
+          </div>
+          <h3>Mobile apps</h3>
+          <p>When a client&rsquo;s product needs to live in people&rsquo;s pockets too, I build the mobile side as part of the same project — one person who understands the whole thing.</p>
+          <ul class="tags"><li>Mobile apps</li><li>Client projects</li></ul>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span class="service-num">03</span>
+          </div>
+          <h3>QA &amp; testing</h3>
+          <p>Sometimes the job is making sure someone else&rsquo;s build actually works. I do QA passes to catch problems before real users find them.</p>
+          <ul class="tags"><li>QA</li><li>Bug hunting</li><li>Pre-launch checks</li></ul>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a7 7 0 1 1 14 0"/><path d="M12 3v10M8 7l4-4 4 4"/><path d="M4 21h16"/></svg>
+            </span>
+            <span class="service-num">04</span>
+          </div>
+          <h3>Deployment</h3>
+          <p>Code on a laptop doesn&rsquo;t help anyone. I deploy to VPS when you want control, and cPanel when that&rsquo;s the hosting already in place — the classic Laravel combo.</p>
+          <ul class="tags"><li>VPS</li><li>cPanel</li><li>Go-live</li></ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fit picker -->
+  <section class="fit" id="fit">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What does your project need?</h2>
+        <p>Pick the closest match and see how I&rsquo;d approach it.</p>
+      </div>
+      <div class="fit-grid">
+        <div class="fit-options" role="group" aria-label="Choose what your project needs">
+          <button class="fit-btn" type="button" data-fit="web" aria-pressed="true">
+            <span class="fit-radio" aria-hidden="true"></span>
+            <span><strong>A new web app</strong><span>Built on Laravel, for your clients or your business</span></span>
+          </button>
+          <button class="fit-btn" type="button" data-fit="mobile" aria-pressed="false">
+            <span class="fit-radio" aria-hidden="true"></span>
+            <span><strong>A mobile app</strong><span>Your product, in your users&rsquo; pockets</span></span>
+          </button>
+          <button class="fit-btn" type="button" data-fit="qa" aria-pressed="false">
+            <span class="fit-radio" aria-hidden="true"></span>
+            <span><strong>A QA pass</strong><span>Find the bugs before your users do</span></span>
+          </button>
+          <button class="fit-btn" type="button" data-fit="deploy" aria-pressed="false">
+            <span class="fit-radio" aria-hidden="true"></span>
+            <span><strong>Deployment help</strong><span>Get it live on a VPS or cPanel</span></span>
+          </button>
+        </div>
+
+        <div class="fit-panel" aria-live="polite">
+          <p class="fit-kicker" id="fitKicker">Web app · Laravel</p>
+          <h3 id="fitTitle">From idea to a working web app</h3>
+          <p id="fitText">Tell me what the app needs to do and who it&rsquo;s for. I&rsquo;ll build it on Laravel as a client project — and because I also handle QA and deployment, it doesn&rsquo;t stop at &ldquo;works on my machine.&rdquo;</p>
+          <ul class="checklist" id="fitList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How a project runs</h2>
+        <p>The same four steps, whether it&rsquo;s a web app, a mobile app, or getting an existing build live.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">STEP 01</span>
+          <h3>Understand</h3>
+          <p>What are we building, who is it for, and what does &ldquo;done&rdquo; look like? That conversation comes before any code.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">STEP 02</span>
+          <h3>Build</h3>
+          <p>The web app on Laravel, the mobile app, or both — built as one connected product, not separate silos.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">STEP 03</span>
+          <h3>Test</h3>
+          <p>A proper QA pass over the result, hunting for the issues that would otherwise reach your users first.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">STEP 04</span>
+          <h3>Deploy</h3>
+          <p>Live on a VPS or cPanel, depending on the hosting you have — then handed over ready to use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" style="padding-top:0">
+    <div class="wrap">
+      <div class="stack-band">
+        <div>
+          <h2>The toolkit, plainly</h2>
+          <p>No buzzword wall. Laravel at the centre, apps for web and mobile, QA to keep quality honest, and deployment on the hosting clients actually have.</p>
+        </div>
+        <ul class="stack-list">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Laravel</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Web apps</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile apps</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>QA</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>VPS</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>cPanel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <div class="closing">
+    <div class="wrap">
+      <h2>Got something to build, test, or <span class="accent">put live?</span></h2>
+      <p>That&rsquo;s the whole job description: web and mobile apps for clients, QA when it needs a second pair of eyes, and deployment that ends with a working link — not a promise.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>Mahi — Laravel Developer</span>
+    <span class="mono">$mahi-&gt;build()-&gt;test()-&gt;deploy();</span>
+  </div>
+</footer>
+
+<script>
+  var FITS = {
+    web: {
+      kicker: "Web app · Laravel",
+      title: "From idea to a working web app",
+      text: "Tell me what the app needs to do and who it's for. I'll build it on Laravel as a client project — and because I also handle QA and deployment, it doesn't stop at “works on my machine.”",
+      items: [
+        "Built on Laravel, the centre of my stack",
+        "QA pass before it reaches your users",
+        "Deployed live on a VPS or cPanel"
+      ]
+    },
+    mobile: {
+      kicker: "Mobile app · Client work",
+      title: "Your product, in their pockets",
+      text: "Mobile apps are part of my client work alongside the web side — so the app and whatever it connects to are built with the full picture in mind, by one person.",
+      items: [
+        "Mobile app built as part of your project",
+        "Tested with a proper QA pass",
+        "One developer across web and mobile"
+      ]
+    },
+    qa: {
+      kicker: "QA · Testing",
+      title: "A second pair of eyes, before launch",
+      text: "Sometimes a project doesn't need more building — it needs checking. I run QA over existing work to surface problems while they're still cheap to fix.",
+      items: [
+        "Systematic pass over the product",
+        "Issues reported clearly, ready to act on",
+        "Confidence before real users arrive"
+      ]
+    },
+    deploy: {
+      kicker: "Deployment · VPS & cPanel",
+      title: "From finished code to a live link",
+      text: "Deployment is part of my regular work. VPS when you want control over the server, cPanel when the client already has hosting and just needs it live — either way, it ends up online.",
+      items: [
+        "VPS deployment for full control",
+        "cPanel deployment on existing hosting",
+        "Checked live, not just uploaded"
+      ]
+    }
+  };
+
+  var checkSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+
+  function renderFit(key) {
+    var fit = FITS[key];
+    if (!fit) return;
+    document.getElementById('fitKicker').textContent = fit.kicker;
+    document.getElementById('fitTitle').textContent = fit.title;
+    document.getElementById('fitText').textContent = fit.text;
+    var list = document.getElementById('fitList');
+    list.innerHTML = '';
+    fit.items.forEach(function (item) {
+      var li = document.createElement('li');
+      li.innerHTML = checkSvg;
+      var span = document.createElement('span');
+      span.textContent = item;
+      li.appendChild(span);
+      list.appendChild(li);
+    });
+    var buttons = document.querySelectorAll('.fit-btn');
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-fit') === key ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.fit-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      renderFit(btn.getAttribute('data-fit'));
+    });
+  });
+  renderFit('web');
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function () {
+    var text = document.getElementById('codeBody').innerText;
+    function done() {
+      copyBtn.textContent = 'Copied';
+      setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        copyBtn.textContent = 'Copy failed';
+        setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+      });
+    } else {
+      copyBtn.textContent = 'Copy failed';
+      setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+    }
+  });
+</script>
+</body>
+</html>
